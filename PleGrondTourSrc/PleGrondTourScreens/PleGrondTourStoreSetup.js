@@ -104,7 +104,11 @@ const PleGrondTourStoreSetup = () => {
         <View style={styles.grondTourShareButtonBottom}>
           <TouchableOpacity
             activeOpacity={0.6}
-            onPress={() => Linking.openURL('')}
+            onPress={() =>
+              Linking.openURL(
+                'https://apps.apple.com/us/app/ple-grond-tour/id6756440344',
+              )
+            }
             style={styles.grondTourShareButtonWrap}
           >
             <LinearGradient
