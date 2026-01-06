@@ -1,6 +1,7 @@
 import {
   Image,
   ImageBackground,
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -47,10 +48,29 @@ const PleGrondTourStoreOnboarding = () => {
               </Text>
             </View>
           ) : (
-            <Image
-              source={require('../../assets/pleGrondTourImages/grondTourBackWelcLogo.png')}
-              style={{ marginTop: 88 }}
-            />
+            Platform.select({
+              ios: (
+                <>
+                  <Image
+                    source={require('../../assets/pleGrondTourImages/grondTourBackWelcLogo.png')}
+                    style={{ marginTop: 88 }}
+                  />
+                </>
+              ),
+              android: (
+                <>
+                  <Image
+                    source={require('../../assets/pleGrondTourImages/andricon.png')}
+                    style={{
+                      width: 200,
+                      height: 190,
+                      marginTop: 88,
+                      borderRadius: 42,
+                    }}
+                  />
+                </>
+              ),
+            })
           )}
 
           <View

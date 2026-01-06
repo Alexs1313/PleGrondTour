@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { WebView } from 'react-native-webview';
-import { View, StyleSheet, Image } from 'react-native';
+import { View, StyleSheet, Image, Platform } from 'react-native';
 import PleGrondTourBackground from './PleGrondTourBackground';
 import { useNavigation } from '@react-navigation/native';
 
@@ -162,13 +162,33 @@ const PleGrondTourCustomLoader = () => {
       <View style={styles.spielMergurLoader}>
         {isVisibleLogo ? (
           <>
-            <Image
-              source={require('../../assets/pleGrondTourImages/grondTourBacklgo.png')}
-              style={{ marginBottom: 20 }}
-            />
-            <Image
-              source={require('../../assets/pleGrondTourImages/grondTourBacklgo2.png')}
-            />
+            {Platform.select({
+              ios: (
+                <>
+                  {' '}
+                  <Image
+                    source={require('../../assets/pleGrondTourImages/grondTourBacklgo.png')}
+                    style={{ marginBottom: 20 }}
+                  />
+                  <Image
+                    source={require('../../assets/pleGrondTourImages/grondTourBacklgo2.png')}
+                  />
+                </>
+              ),
+              android: (
+                <>
+                  <Image
+                    source={require('../../assets/pleGrondTourImages/andricon.png')}
+                    style={{
+                      width: 300,
+                      height: 300,
+                      marginBottom: 20,
+                      borderRadius: 42,
+                    }}
+                  />
+                </>
+              ),
+            })}
           </>
         ) : (
           <WebView

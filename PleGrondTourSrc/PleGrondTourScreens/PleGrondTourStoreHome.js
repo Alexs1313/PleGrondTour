@@ -257,6 +257,19 @@ const PleGrondTourStoreHome = () => {
           </Text>
         </View>
       </View>
+
+      <Image
+        source={require('../../assets/pleGrondTourImages/stick.png')}
+        style={{
+          width: 400,
+          height: 300,
+          resizeMode: 'cover',
+          position: 'absolute',
+          bottom: -30,
+          left: -50,
+          zIndex: -1,
+        }}
+      />
     </PleGrondTourBackground>
   );
 };

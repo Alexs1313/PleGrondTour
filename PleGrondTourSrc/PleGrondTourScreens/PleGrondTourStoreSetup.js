@@ -1,6 +1,7 @@
 import {
   Image,
   Linking,
+  Platform,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -59,26 +60,28 @@ const PleGrondTourStoreSetup = () => {
           </TouchableOpacity>
         </View>
 
-        <View style={styles.grondTourSwitchContainer}>
-          <Text style={styles.grondTourFactsTitle}>Music</Text>
+        {Platform.OS === 'ios' && (
+          <View style={styles.grondTourSwitchContainer}>
+            <Text style={styles.grondTourFactsTitle}>Music</Text>
 
-          <TouchableOpacity
-            activeOpacity={0.7}
-            onPress={() =>
-              toggleBackgroundMusicGrondTour(!isEnabledBackgroundMusic)
-            }
-          >
-            {isEnabledBackgroundMusic ? (
-              <Image
-                source={require('../../assets/pleGrondTourImages/grondTourSwitchOn.png')}
-              />
-            ) : (
-              <Image
-                source={require('../../assets/pleGrondTourImages/grondTourSwitchOff.png')}
-              />
-            )}
-          </TouchableOpacity>
-        </View>
+            <TouchableOpacity
+              activeOpacity={0.7}
+              onPress={() =>
+                toggleBackgroundMusicGrondTour(!isEnabledBackgroundMusic)
+              }
+            >
+              {isEnabledBackgroundMusic ? (
+                <Image
+                  source={require('../../assets/pleGrondTourImages/grondTourSwitchOn.png')}
+                />
+              ) : (
+                <Image
+                  source={require('../../assets/pleGrondTourImages/grondTourSwitchOff.png')}
+                />
+              )}
+            </TouchableOpacity>
+          </View>
+        )}
 
         <View style={styles.grondTourSwitchContainer}>
           <Text style={styles.grondTourFactsTitle}>Vibration</Text>
@@ -100,31 +103,46 @@ const PleGrondTourStoreSetup = () => {
             )}
           </TouchableOpacity>
         </View>
-
-        <View style={styles.grondTourShareButtonBottom}>
-          <TouchableOpacity
-            activeOpacity={0.6}
-            onPress={() =>
-              Linking.openURL(
-                'https://apps.apple.com/us/app/ple-grond-tour/id6756440344',
-              )
-            }
-            style={styles.grondTourShareButtonWrap}
-          >
-            <LinearGradient
-              colors={['#DC272C', '#761518']}
-              style={styles.grondTourShareButton}
+        {Platform.OS === 'ios' && (
+          <View style={styles.grondTourShareButtonBottom}>
+            <TouchableOpacity
+              activeOpacity={0.6}
+              onPress={() =>
+                Linking.openURL(
+                  'https://apps.apple.com/us/app/ple-grond-tour/id6756440344',
+                )
+              }
+              style={styles.grondTourShareButtonWrap}
             >
-              <Text style={{ color: '#fff', fontWeight: '700', fontSize: 20 }}>
-                Share the app
-              </Text>
-              <Image
-                source={require('../../assets/pleGrondTourImages/grondTourBackShare.png')}
-              />
-            </LinearGradient>
-          </TouchableOpacity>
-        </View>
+              <LinearGradient
+                colors={['#DC272C', '#761518']}
+                style={styles.grondTourShareButton}
+              >
+                <Text
+                  style={{ color: '#fff', fontWeight: '700', fontSize: 20 }}
+                >
+                  Share the app
+                </Text>
+                <Image
+                  source={require('../../assets/pleGrondTourImages/grondTourBackShare.png')}
+                />
+              </LinearGradient>
+            </TouchableOpacity>
+          </View>
+        )}
       </View>
+      <Image
+        source={require('../../assets/pleGrondTourImages/stick.png')}
+        style={{
+          width: 400,
+          height: 300,
+          resizeMode: 'cover',
+          position: 'absolute',
+          bottom: -30,
+          left: -50,
+          zIndex: -1,
+        }}
+      />
     </PleGrondTourBackground>
   );
 };
